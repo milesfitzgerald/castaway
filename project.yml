@@ -1,0 +1,49 @@
+name: Castaway
+options:
+  bundleIdPrefix: com.miles
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  xcodeVersion: "15"
+
+targets:
+  Castaway:
+    type: application
+    platform: iOS
+    sources:
+      - path: Castaway
+    info:
+      path: Castaway/Info.plist
+      properties:
+        CFBundleDisplayName: Castaway
+        CFBundleIdentifier: com.miles.castaway
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - audio
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_NAME: Castaway
+        SWIFT_VERSION: "5.9"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: "YES"
+
+  CastawayTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CastawayTests
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+    dependencies:
+      - target: Castaway
